@@ -1,6 +1,16 @@
 # StayWise AI – Intelligent Hotel Revenue Optimization Platform
 
+[![Open in Streamlit](https://static.streamlit.io/badges/streamlit_badge_black_white.svg)](https://share.streamlit.io/deploy?repository=swathikarunakaran11-bit/staywise-ai&branch=main&mainModule=app.py)
+
 StayWise AI is a lightweight, CPU-only hotel revenue optimization platform built with Python, Streamlit, Pandas, Scikit-learn, Plotly, SQLite, and Joblib. It is specifically engineered to run smoothly on standard laptops (e.g., Windows 10, Intel i7-6600U, 12 GB RAM, integrated graphics) without deep learning, GPUs, Docker, or external LLM APIs.
+
+---
+
+## Live Demo & Deployment
+
+- **GitHub Repository:** [swathikarunakaran11-bit/staywise-ai](https://github.com/swathikarunakaran11-bit/staywise-ai)
+- **Streamlit Community Cloud (One-Click Deploy):** [Deploy `app.py` on Streamlit Cloud](https://share.streamlit.io/deploy?repository=swathikarunakaran11-bit/staywise-ai&branch=main&mainModule=app.py)
+- **Target Live Demo URL:** `https://staywise-ai.streamlit.app` *(set App URL to `staywise-ai` under Streamlit Cloud **App Settings** after deploying `main` → `app.py`; note that local SQLite edits in `data/staywise.db` reset when a Community Cloud container restarts or sleeps).*
 
 ---
 
@@ -16,7 +26,7 @@ StayWise AI is a lightweight, CPU-only hotel revenue optimization platform built
 8. **Revenue Analytics** — Strict separation of verified inventory metrics (`ADR = room revenue / rooms sold`, `RevPAR = room revenue / available room nights`, `Occupancy = rooms sold / available room nights × 100`) from historical CSV reservation estimates.
 9. **Revenue Scenario Simulator** — What-if revenue and RevPAR sensitivity modeling using explicitly labeled user assumptions (never presented as actual business performance).
 10. **StayWise AI Copilot** — Deterministic, data-grounded assistant answering questions from the loaded dataset, trained model, and SQLite records without external LLM APIs.
-11. **Reports** — CSV exports for saved forecasts, pricing recommendations, and revenue summaries.
+11. **Reports** — Audit-ready CSV exports (`model_name`, `hotel_scope`, `forecast_target`, `horizon_days`, `generated_at`, ascending `target_date`) for saved forecasts, active 30-day forecasts, pricing recommendations, and revenue summaries.
 
 ---
 
@@ -25,6 +35,7 @@ StayWise AI is a lightweight, CPU-only hotel revenue optimization platform built
 ```text
 staywise-ai/
 ├── app.py                          # Main Streamlit application & sidebar navigation
+├── pyproject.toml                  # Pytest configuration
 ├── requirements.txt                # Minimal CPU-only Python dependencies
 ├── README.md
 ├── data/
@@ -49,11 +60,12 @@ staywise-ai/
 
 ---
 
-## Windows PowerShell Setup & Launch Commands
+## Setup & Launch Commands (Windows PowerShell)
 
 ```powershell
-# 1. Navigate to project root
-cd C:\Users\admin\.gemini\antigravity\scratch\staywise-ai
+# 1. Clone the repository and navigate to project root
+git clone https://github.com/swathikarunakaran11-bit/staywise-ai.git
+cd staywise-ai
 
 # 2. (Optional) Create & activate virtual environment
 python -m venv .venv
@@ -62,11 +74,18 @@ python -m venv .venv
 # 3. Install dependencies
 pip install -r requirements.txt
 
-# 4. Run automated Pytest suite
+# 4. Run automated Pytest suite (29 unit & AppTest integration tests)
 pytest -v
 
 # 5. Launch the StayWise AI Streamlit app
 streamlit run app.py
+```
+
+### Quick Public Demo Tunnel (Optional Local Sharing)
+
+```powershell
+# While Streamlit is running on port 8501:
+cloudflared tunnel --url http://localhost:8501
 ```
 
 ---
@@ -78,10 +97,12 @@ streamlit run app.py
   - Train: `2015-07-29` to `2017-01-13` (535 days)
   - Validation: `2017-01-14` to `2017-05-08` (115 days)
   - Test: `2017-05-09` to `2017-08-31` (115 days)
-- **Held-Out Test Metrics (All Hotels, Total Arrivals):**
+- **Held-Out Test Metrics (All Hotels, Total Arrivals — `exclude_canceled=False`):**
   - **Naive Baseline (Lag-7):** MAE `44.87` | RMSE `57.69` | WAPE `25.19%` | sMAPE `24.05%`
   - **HistGradientBoostingRegressor:** MAE `31.83` | RMSE `41.33` | WAPE `17.87%` | sMAPE `17.39%`
   - **RandomForestRegressor (Selected):** MAE `31.62` | RMSE `42.12` | WAPE `17.75%` | sMAPE `17.38%`
+- **Non-Canceled Arrivals Mode (`exclude_canceled=True`, 75,010 active bookings):**
+  - **RandomForestRegressor:** Test MAE `17.25` | RMSE `21.98` | WAPE `16.18%` | sMAPE `15.86%`
 
 *Scope Note: The dataset contains completed historical booking records, not live booking-curve pickup snapshots. Forecasts represent historical-pattern arrival estimates, not live pickup predictions.*
 
