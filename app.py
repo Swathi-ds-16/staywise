@@ -150,6 +150,8 @@ def main() -> None:
     elif selected_page == "Demand Forecasting":
         updated_bundle = demand_forecasting.render(df_filtered, forecast_bundle, hotel_filter)
         if updated_bundle is not None:
+            if updated_bundle is not forecast_bundle:
+                _load_persisted_model.clear()
             st.session_state["forecast_bundle"] = updated_bundle
     elif selected_page == "Occupancy and Inventory Management":
         inventory_management.render(hotel_filter)

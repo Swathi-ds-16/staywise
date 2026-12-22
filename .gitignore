@@ -1,5 +1,36 @@
+# Virtual environments
 .venv/
+venv/
+env/
+ENV/
+
+# Python caches and bytecode
 __pycache__/
+*.py[cod]
+*$py.class
 .pytest_cache/
-*.pyc
+.mypy_cache/
+.ruff_cache/
+
+# Secrets and environment variables
+.env
+.env.*
+.streamlit/secrets.toml
+*.pem
+*.key
+
+# Temporary, backup, and OS files
+*.tmp
+*.temp
+*.log
+*.bak
 *.db.bak
+.DS_Store
+Thumbs.db
+
+# Local SQLite database files (auto-initialized on startup)
+*.db
+*.db-*
+*.sqlite
+*.sqlite3
+data/staywise.db

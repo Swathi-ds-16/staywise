@@ -277,3 +277,36 @@ def test_reports_forecast_exports_include_metadata_and_separate_labels():
 
     dl_btns = at.get("download_button")
     assert len(dl_btns) >= 3
+
+
+def test_app_starts_cleanly_without_model_or_existing_db(tmp_path, monkeypatch):
+    import src.database as db_mod
+
+    fresh_db = tmp_path / "subdir" / "fresh_staywise.db"
+    assert not fresh_db.exists()
+
+    orig_init_db = db_mod.init_db
+    orig_get_inv = db_mod.get_inventory_entries
+    orig_get_fc = db_mod.get_forecast_records
+    orig_get_pr = db_mod.get_pricing_recommendations
+    orig_get_settings = db_mod.get_user_settings
+
+    monkeypatch.setattr(db_mod, "init_db", lambda db_path=fresh_db: orig_init_db(fresh_db))
+    monkeypatch.setattr(db_mod, "get_inventory_entries", lambda hotel_name=None, db_path=fresh_db: orig_get_inv(hotel_name, db_path=fresh_db))
+    monkeypatch.setattr(db_mod, "get_forecast_records", lambda limit=300, db_path=fresh_db: orig_get_fc(limit=limit, db_path=fresh_db))
+    monkeypatch.setattr(db_mod, "get_pricing_recommendations", lambda limit=200, db_path=fresh_db: orig_get_pr(limit=limit, db_path=fresh_db))
+    monkeypatch.setattr(db_mod, "get_user_settings", lambda db_path=fresh_db: orig_get_settings(db_path=fresh_db))
+
+    at = AppTest.from_file(APP_PATH, default_timeout=60)
+    # Simulate missing/unavailable model bundle on startup
+    at.session_state["forecast_bundle"] = None
+    at.run()
+
+    assert fresh_db.exists()
+    assert not at.exception and not at.error
+    assert len(orig_get_settings(db_path=fresh_db)) == 6
+
+    for page_name in PAGES:
+        at.sidebar.radio[0].set_value(page_name).run()
+        assert not at.exception, f"Missing-model/fresh-DB crashed on '{page_name}': {at.exception}"
+        assert not at.error, f"Missing-model/fresh-DB errored on '{page_name}': {at.error}"

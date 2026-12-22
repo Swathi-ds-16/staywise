@@ -425,7 +425,10 @@ def train_and_evaluate_forecaster(
 
 
 def load_saved_forecaster(path: Path = MODEL_PATH) -> Optional[Dict[str, Any]]:
-    """Load a persisted forecasting bundle from disk if available."""
+    """Load a persisted forecasting bundle from disk if available and compatible."""
     if not path.exists():
         return None
-    return joblib.load(path)
+    try:
+        return joblib.load(path)
+    except Exception:
+        return None

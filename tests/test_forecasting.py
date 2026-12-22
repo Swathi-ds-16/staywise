@@ -112,3 +112,12 @@ def test_forecast_date_ranges_and_recursive_continuity():
     assert (f30["predicted_bookings"] <= f30["upper_estimate"]).all()
     assert list(f7["predicted_bookings"]) == list(f30["predicted_bookings"].iloc[:7])
     assert "generated_at" in bundle and "UTC" in bundle["generated_at"]
+
+
+def test_load_saved_forecaster_handles_missing_and_corrupted_files(tmp_path):
+    missing_file = tmp_path / "missing.joblib"
+    assert load_saved_forecaster(missing_file) is None
+
+    corrupted_file = tmp_path / "corrupt.joblib"
+    corrupted_file.write_bytes(b"not-a-valid-joblib-archive")
+    assert load_saved_forecaster(corrupted_file) is None
