@@ -6,7 +6,7 @@ StayWise AI is a lightweight, CPU-only hospitality analytics, demand forecasting
 
 ## Live Demo & Screenshots
 
-- **Live Demo (Render):** [https://staywise-lwkb.onrender.com](https://staywise-lwkb.onrender.com) *(Free tier may take ~30–60s to wake up on first load after inactivity)*
+- **Live Demo (Streamlit Community Cloud):** [https://staywise-hotel-ai.streamlit.app/](https://staywise-hotel-ai.streamlit.app/)
 - **Screenshots:**
   - *Placeholder — Executive Dashboard (`executive_dashboard.png`)*
   - *Placeholder — Demand Forecasting & Test Evaluation (`demand_forecasting.png`)*
@@ -78,7 +78,7 @@ StayWise AI enforces strict separation between **historical reservation estimate
 | **Visualization** | Plotly (`7.2.0`) |
 | **Persistence** | SQLite (`sqlite3` standard library, auto-initialized) |
 | **Testing** | Pytest (`9.2.0`) with `streamlit.testing.v1.AppTest` |
-| **Hosting** | Render Python Web Service (`render.yaml`) |
+| **Hosting** | Streamlit Community Cloud |
 
 ---
 
@@ -131,24 +131,16 @@ streamlit run app.py
 
 ---
 
-## Deploy on Render (Free Python Web Service)
+## Deployment (Streamlit Community Cloud)
 
-This repository includes a verified [`render.yaml`](render.yaml) Blueprint and [`.streamlit/config.toml`](.streamlit/config.toml).
-
-### Option A: Blueprint Deploy (`render.yaml`)
-1. Push your branch to `https://github.com/Swathi-ds-16/staywise`.
-2. In the **Render Dashboard**, click **New +** → **Blueprint**, connect `Swathi-ds-16/staywise` (`main` branch), and click **Apply**.
-
-### Option B: Manual Python Web Service Settings
-- **Runtime:** `Python 3`
-- **Plan:** `Free`
+- **Live App:** [https://staywise-hotel-ai.streamlit.app/](https://staywise-hotel-ai.streamlit.app/)
+- **Repository:** `https://github.com/Swathi-ds-16/staywise`
 - **Branch:** `main`
-- **Build Command:** `pip install -r requirements.txt`
-- **Start Command:** `streamlit run app.py --server.address 0.0.0.0 --server.port ${PORT:-10000} --server.headless true`
-- **Health Check Path:** `/_stcore/health`
-- **Environment Variable:** `PYTHON_VERSION` = `3.11.9`
+- **Main file path:** `app.py`
+- **Python version:** `3.11`
+- **Dependencies:** `requirements.txt` (auto-detected)
 
-*Cloud Operations Note: `data/staywise.db` is excluded from Git and auto-initializes on startup. Because Render's free tier uses an ephemeral filesystem, runtime SQLite entries reset on redeploy/restart; use the **Reports** page to export CSV snapshots.*
+*Cloud Operations Note: `data/staywise.db` is excluded from Git and auto-initializes on startup. Because hosted containers use an ephemeral filesystem, runtime SQLite entries reset on redeploy/restart; use the **Reports** page to export CSV snapshots. An optional `render.yaml` Blueprint is also included for Render deployments.*
 
 ---
 
