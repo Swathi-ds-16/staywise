@@ -28,9 +28,10 @@ __pycache__/
 .DS_Store
 Thumbs.db
 
-# Local SQLite database files (auto-initialized on startup)
+# Local SQLite database files & processed scratch outputs (auto-initialized on startup)
 *.db
 *.db-*
 *.sqlite
 *.sqlite3
 data/staywise.db
+data/processed/*
