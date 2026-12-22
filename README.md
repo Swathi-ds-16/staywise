@@ -6,7 +6,7 @@ StayWise AI is a lightweight, CPU-only hospitality analytics, demand forecasting
 
 ## Live Demo & Screenshots
 
-- **Live Demo (Render):** *Pending deployment — update with `https://<your-render-service>.onrender.com` after deploying `Swathi-ds-16/staywise`.*
+- **Live Demo (Render):** [https://staywise-lwkb.onrender.com](https://staywise-lwkb.onrender.com) *(Free tier may take ~30–60s to wake up on first load after inactivity)*
 - **Screenshots:**
   - *Placeholder — Executive Dashboard (`executive_dashboard.png`)*
   - *Placeholder — Demand Forecasting & Test Evaluation (`demand_forecasting.png`)*
